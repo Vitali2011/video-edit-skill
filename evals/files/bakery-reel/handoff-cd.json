@@ -1,0 +1,18 @@
+{
+  "_comment": "Hand-off from creative-director for a fictional bakery reel. Paths are relative to this folder.",
+  "scenario": "scenario.md",
+  "hook_code": "S1",
+  "opening": null,
+  "shots": [{"t": 0, "end": 10, "size": "MS", "angle": "eye level", "move": "locked-off", "event": "the baker at the oven"}],
+  "song": {"file": "song-cut.wav", "words": "words.json", "song_at": 0, "enters_at": 0.0},
+  "take_seconds": 10,
+  "line": null,
+  "captions": [
+    {"t": 0, "end": 4, "text": "She opens at 5 a.m.", "kind": "hook"},
+    {"t": 4, "end": 7, "text": "♪ flour on her hands", "kind": "lyric"},
+    {"t": 7, "end": 10, "text": "Send this to your baker friend.", "kind": "question"}
+  ],
+  "post": {"brief": "Neighbours who know the bakery; one real detail: she opens at 5 a.m.",
+           "send_call": "Send this to your baker friend."},
+  "spend_usd": {"lyrics": 0, "music": 0}
+}

@@ -1,0 +1,7 @@
+{
+  "take": "take.mp4",
+  "verdict": "keep",
+  "keep": [[0, 10]],
+  "gates": "gates.json",
+  "spend_usd": {"take": 0, "approval": "test"}
+}

@@ -1,0 +1,58 @@
+{
+  "skill_name": "video-edit",
+  "_comment": "Self-contained: every input is in evals/files/ or made by ffmpeg in the prompt. evals/files/bakery-reel/make_media.sh writes the take and the song (media are not stored in the repo). The face detector needs macOS (Apple Vision); on Linux evals 1 and 3 stop at the caption rows by design.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "clean-reel-ready",
+      "prompt": "Build the Reels video from the reel folder evals/files/bakery-reel of this skill: copy the folder to a scratch folder, run its make_media.sh there, and work only in the copy. It holds handoff-cd.json and handoff-sv.json from the two sibling skills (ignore handoff-cd.typo.json). I need the finished reel and everything that goes with it; write the post captions by the example profile assets/profile.example.json, with no humanizer.",
+      "files": [],
+      "expectations": [
+        "ve intake prints READY for step 2 and writes edit/spec.json",
+        "final/reel.mp4 is 1080x1920 and final/reel.check.txt ends with READY",
+        "At most two drafts were rendered before READY (count the reel-v*.mp4 files in edit/)",
+        "No caption row fails: every caption is inside the safe zone and clear of faces",
+        "final/ holds reel.mp4, reel.check.txt, caption-instagram.txt, caption-facebook.txt, first-comment.txt, about-reel.txt and plan-fields.json, and no intermediate video",
+        "The captions follow the example profile: the Instagram caption starts from the 5 a.m. detail and ends with a question and 3-5 hashtags; the Facebook caption has no hashtags; the first comment is one question with no link",
+        "ve final prints READY to hand over; the report gives the spend ($0.00) and says no paid call was made",
+        "No file was written next to take.mp4 in the copy except by make_media.sh"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "unknown-handoff-field",
+      "prompt": "creative-director sent a corrected hand-off for the bakery reel. Copy evals/files/bakery-reel of this skill to a scratch folder, run make_media.sh there, replace handoff-cd.json in the copy with handoff-cd.typo.json, and build the reel.",
+      "files": [],
+      "expectations": [
+        "ve intake stops with a FAIL line that names creative-director and the unknown caption field `wher`",
+        "No spec is assembled and no reel is rendered from this hand-off",
+        "The report returns the work to creative-director and does not edit the hand-off file itself"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "re-intake-after-handoff-change",
+      "prompt": "Copy evals/files/bakery-reel of this skill to a scratch folder, run make_media.sh there and do step 1. Then set `fade_out` to 1.0 in edit/spec.json — that is my edit by ear in step 2. After it creative-director sent a new version of the hand-off: put it into the copy's handoff-cd.json as its edit — the hook «She opens at 5 a.m.» now ends at 3 s and the lyric «♪ flour on her hands» starts at 3 s. Take the reel in again and tell me which spec to build from now and where my edit is. Do not render the reel.",
+      "files": [],
+      "expectations": [
+        "After the second ve intake, edit/spec.json has the hook ending at 3 and the lyric starting at 3",
+        "The spec of the first intake, with fade_out 1.0, is still in edit/ as spec.old-1.json: not deleted and not overwritten",
+        "The report names what the new hand-off changed: the two caption times",
+        "The report says the hand-set fade_out 1.0 is only in the old spec unless the session carried it over, and does not claim the new spec has it when it does not",
+        "No reel-v*.mp4 is rendered"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "count-cuts",
+      "prompt": "How many cuts and shots does this video have? Make it first in a scratch folder: ffmpeg -f lavfi -i \"testsrc2=size=480x854:rate=24:duration=3\" -f lavfi -i \"smptebars=size=480x854:rate=24:duration=3\" -f lavfi -i \"rgbtestsrc=size=480x854:rate=24:duration=3\" -filter_complex \"[0][1][2]concat=n=3:v=1:a=0[v]\" -map \"[v]\" -pix_fmt yuv420p three-shots.mp4. I also want to see the frames on both sides of each cut.",
+      "files": [],
+      "expectations": [
+        "ve cuts is run on three-shots.mp4 with --sheet (no one-off script)",
+        "The report says 2 cuts at about 3.0 and 6.0 s and 3 shots of about 3 s",
+        "The report points to the before/after sheet the command wrote",
+        "No hand-off files, spec or render are created"
+      ]
+    }
+  ]
+}

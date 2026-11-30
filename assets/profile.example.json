@@ -1,0 +1,21 @@
+{
+  "_comment": "Example post-copy profile for a fictional neighbourhood bakery. Copy to <project>/.claude/video-edit/profile.json and rewrite for your brand. Step 4 of video-edit takes every rule for the post captions and the first comment from here and has none of its own.",
+  "brand": "Corner Crumb Bakery (fictional)",
+  "captions": {
+    "voice": "Warm, first person plural ('we'), like the owner talking over the counter. Short sentences. No exclamation marks in a row.",
+    "instagram": "2-4 short lines. Start with the one real detail from the post brief. End with a plain question people can answer in a word. Then 3-5 hashtags on their own line: #cornercrumb #neighbourhoodbakery plus 1-3 about the reel.",
+    "facebook": "The same story in 2-3 sentences, no hashtags, the bakery's street and opening hours in the last line.",
+    "never": ["prices or discounts", "claims we cannot show (best, award-winning)", "the song called 'AI-free' or 'sung by a person'"],
+    "site_address": "Only in the caption text, never on screen."
+  },
+  "comments": {
+    "first_comment": "Posted by the brand right after publishing: one question that invites a story ('Who taught you to bake?'), max 15 words, no link, no hashtags.",
+    "reply_tone": "Thank people by name, answer questions about hours and allergens plainly."
+  },
+  "humanizer": {
+    "use": false,
+    "command": "",
+    "_note": "Optional: a command that rewrites a draft file so it sounds less machine-written, e.g. `my-humanizer <file>` writing <file>.out.txt. If set, step 4 runs it on each draft, keeps the hashtags out of it and puts them back unchanged, and checks that the narrator did not change."
+  },
+  "facts_to_check": ["opening hours 5 a.m. to 2 p.m.", "the owner's first name: Anna", "no gluten-free range"]
+}
