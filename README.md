@@ -10,6 +10,21 @@ zone and off people's faces, is the loudness even at −14 LUFS, are there as ma
 writes a contact sheet for the parts a number cannot judge, finishes at 1080x1920, writes the post captions and the
 first comment by your profile, and hands you one `final/` folder. Everything runs locally and for free.
 
+## Made with this pipeline
+
+Real reels from [Write a Song for Me](https://www.instagram.com/writeasongforme/), a personalized-song gift brand, made
+with earlier versions of these three skills: the scenario and the song cut by creative-director, the takes on
+Seedance 2.5 by seedance-video, the assembly and captions by video-edit. The previews are 8 silent seconds; click one
+to watch the reel with sound on Instagram. All reels: [@writeasongforme](https://www.instagram.com/writeasongforme/).
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="https://www.instagram.com/reel/Dfz3mNnCI1j/"><img src="https://raw.githubusercontent.com/Vitali2011/video-creative-director-skill/main/docs/examples/grandpa-radio.gif" width="240" alt="Grandpa thinks it's the radio — AI short video made with Claude Code and Seedance 2.5"></a><br><b>Grandpa thinks it's the radio</b><br>A grandson's song for his grandpa's 80th, played in the truck</td>
+<td align="center" width="33%"><a href="https://www.instagram.com/reel/Dfim7rbjMKM/"><img src="https://raw.githubusercontent.com/Vitali2011/video-creative-director-skill/main/docs/examples/soldier-home.gif" width="240" alt="Dad doesn't know I'm home — AI short video made with Claude Code and Seedance 2.5"></a><br><b>Dad doesn't know I'm home</b><br>A soldier surprises his dad while a singer performs the song</td>
+<td align="center" width="33%"><a href="https://www.instagram.com/reel/DgRKG81o0u5/"><img src="https://raw.githubusercontent.com/Vitali2011/video-creative-director-skill/main/docs/examples/trucker-last-day.gif" width="240" alt="His last day trucking — AI short video made with Claude Code and Seedance 2.5"></a><br><b>His last day trucking</b><br>A son's song for his dad's final run</td>
+</tr>
+</table>
+
 ## Part of a 3-skill AI short-video pipeline
 
 ```mermaid
